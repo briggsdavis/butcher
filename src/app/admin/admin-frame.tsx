@@ -1,6 +1,7 @@
 "use client"
 
-import { Authenticated, AuthLoading, Unauthenticated } from "convex/react"
+import { useAuthActions } from "@convex-dev/auth/react"
+import { Authenticated, AuthLoading, Unauthenticated, useConvexAuth, useQuery } from "convex/react"
 import {
   ArrowLeft,
   ExternalLink,
@@ -13,14 +14,16 @@ import {
   Megaphone,
   MessageSquareText,
   Settings,
+  UserCog,
   Users,
   Utensils,
   Wine,
 } from "lucide-react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import type { ComponentType, ReactNode } from "react"
+import { usePathname, useRouter } from "next/navigation"
+import { useEffect, type ComponentType, type ReactNode } from "react"
 import { SITE_PAGE_DEFINITIONS } from "~/lib/site-content"
+import { api } from "../../../convex/_generated/api"
 import { SignOutButton } from "./sign-out-button"
 
 type AdminLink = {
@@ -63,10 +66,24 @@ const SETTINGS_LINKS: AdminLink[] = [
   { href: "/admin/reviews", label: "Reviews", icon: MessageSquareText },
 ]
 
+const ACCESS_LINK: AdminLink = { href: "/admin/access", label: "Access", icon: UserCog }
+
 const AUTH_ROUTES = new Set(["/admin/login", "/admin/signup"])
 
 export function AdminFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname()
+  const router = useRouter()
+  const { isAuthenticated } = useConvexAuth()
+  const { signOut } = useAuthActions()
+  const me = useQuery(api.access.me, isAuthenticated ? {} : "skip")
+
+  useEffect(() => {
+    if (!isAuthenticated || me !== null) return
+    void signOut().then(() => {
+      router.push("/admin/login")
+      router.refresh()
+    })
+  }, [isAuthenticated, me, signOut, router])
 
   if (AUTH_ROUTES.has(pathname)) {
     return <>{children}</>
@@ -95,7 +112,11 @@ export function AdminFrame({ children }: { children: ReactNode }) {
         </div>
 
         <nav className="mt-8 flex gap-6 overflow-x-auto pb-2 md:block md:flex-1 md:space-y-8 md:overflow-visible md:pb-0">
-          <NavGroup title="Site Settings" links={SETTINGS_LINKS} pathname={pathname} />
+          <NavGroup
+            title="Site Settings"
+            links={me && me.role !== "admin" ? [...SETTINGS_LINKS, ACCESS_LINK] : SETTINGS_LINKS}
+            pathname={pathname}
+          />
           <NavGroup title="Website Pages" links={PAGE_LINKS} pathname={pathname} />
           <NavGroup title="Menus" links={MENU_LINKS} pathname={pathname} />
         </nav>
@@ -112,7 +133,7 @@ export function AdminFrame({ children }: { children: ReactNode }) {
             unauthenticated windows (initial load, token refresh, websocket
             reconnect) can't crash the route. The middleware still guards access
             server-side; this guards the client render. */}
-        <Authenticated>{children}</Authenticated>
+        <Authenticated>{me ? children : <AdminAuthPending />}</Authenticated>
         <AuthLoading>
           <AdminAuthPending />
         </AuthLoading>

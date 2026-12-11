@@ -1,14 +1,12 @@
 import { Password } from "@convex-dev/auth/providers/Password"
-import { convexAuth, getAuthUserId } from "@convex-dev/auth/server"
+import { convexAuth } from "@convex-dev/auth/server"
 import { ConvexError } from "convex/values"
-import { query, type MutationCtx, type QueryCtx, env } from "./_generated/server"
+import { type MutationCtx, type QueryCtx } from "./_generated/server"
+import { normalizeEmail, requireAccess, roleForEmail } from "./access"
 
-function normalizeEmail(email: string) {
-  return email.trim().toLowerCase()
-}
-
-function adminEmails() {
-  return new Set((env.ADMIN_EMAILS ?? "").split(",").map(normalizeEmail).filter(Boolean))
+const NOT_APPROVED = {
+  code: "UNAUTHORIZED_ADMIN_EMAIL",
+  message: "This email is not approved for admin access.",
 }
 
 const AdminPassword = Password({
@@ -17,36 +15,28 @@ const AdminPassword = Password({
     if (typeof emailParam !== "string") {
       throw new ConvexError("Email is required.")
     }
-
-    const email = normalizeEmail(emailParam)
-    const allowedEmails = adminEmails()
-    if (!allowedEmails.has(email)) {
-      throw new ConvexError({
-        code: "UNAUTHORIZED_ADMIN_EMAIL",
-        message: "This email is not approved for admin access.",
-      })
-    }
-
-    return { email }
+    return { email: normalizeEmail(emailParam) }
   },
 })
 
 export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
   providers: [AdminPassword],
+  callbacks: {
+    async afterUserCreatedOrUpdated(ctx, { profile }) {
+      if (!(await roleForEmail(ctx as unknown as QueryCtx, profile.email))) {
+        throw new ConvexError(NOT_APPROVED)
+      }
+    },
+    async beforeSessionCreation(ctx, { userId }) {
+      const queryCtx = ctx as unknown as QueryCtx
+      const user = await queryCtx.db.get("users", userId)
+      if (!(await roleForEmail(queryCtx, user?.email))) {
+        throw new ConvexError(NOT_APPROVED)
+      }
+    },
+  },
 })
 
 export async function assertAdmin(ctx: QueryCtx | MutationCtx) {
-  const userId = await getAuthUserId(ctx)
-  if (userId === null) {
-    throw new ConvexError("Not authenticated.")
-  }
-  return userId
+  return (await requireAccess(ctx)).user._id
 }
-
-export const currentUser = query({
-  args: {},
-  handler: async (ctx) => {
-    const userId = await getAuthUserId(ctx)
-    return userId === null ? null : await ctx.db.get(userId)
-  },
-})
