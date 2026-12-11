@@ -25,7 +25,6 @@ const HOLIDAY_CLOSURES = [
   {
     year: "2027",
     dates: [
-      "New Year's Day: Friday, January 1",
       "Easter: Sunday, March 28",
       "Memorial Day: Monday, May 31",
       "Fourth of July: Sunday, July 4",
