@@ -12,7 +12,9 @@ import type * as access from "../access.js";
 import type * as auth from "../auth.js";
 import type * as contact from "../contact.js";
 import type * as http from "../http.js";
+import type * as mediaUrl from "../mediaUrl.js";
 import type * as menu from "../menu.js";
+import type * as password from "../password.js";
 import type * as popup from "../popup.js";
 import type * as site from "../site.js";
 
@@ -27,7 +29,9 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   contact: typeof contact;
   http: typeof http;
+  mediaUrl: typeof mediaUrl;
   menu: typeof menu;
+  password: typeof password;
   popup: typeof popup;
   site: typeof site;
 }>;
