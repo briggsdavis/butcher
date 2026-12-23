@@ -25,8 +25,11 @@ export const send = action({
   handler: async (_ctx, args) => {
     const apiKey = process.env.RESEND_API_KEY
     if (!apiKey) throw new Error("RESEND_API_KEY is not configured.")
-    const toEmail = process.env.RESEND_TO_EMAIL
-    if (!toEmail) throw new Error("RESEND_TO_EMAIL is not configured.")
+    const toEmails = (process.env.RESEND_TO_EMAIL ?? "")
+      .split(",")
+      .map((address) => address.trim())
+      .filter(Boolean)
+    if (toEmails.length === 0) throw new Error("RESEND_TO_EMAIL is not configured.")
 
     const name = args.name.trim().slice(0, 120)
     const email = args.email.trim().slice(0, 240)
@@ -54,7 +57,7 @@ export const send = action({
 
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
-      to: toEmail,
+      to: toEmails,
       replyTo: email,
       subject,
       text: plain,
