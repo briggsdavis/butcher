@@ -6,7 +6,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { AnnouncementBar } from "~/components/announcement-bar"
-import { resolveCommonValues } from "~/lib/common-values"
+import { resolveCommonValues, type StoredCommonValues } from "~/lib/common-values"
 import { api } from "../../convex/_generated/api"
 
 type MenuLink = {
@@ -27,9 +27,10 @@ const MENU_LINKS: MenuLink[] = [
   // { href: "/spirits", label: "Spirits" },
 ]
 
-export function Nav() {
+export function Nav({ initialValues }: { initialValues: StoredCommonValues }) {
   const pathname = usePathname()
-  const savedValues = useQuery(api.site.getCommonValues)
+  const liveValues = useQuery(api.site.getCommonValues)
+  const savedValues = liveValues === undefined ? initialValues : liveValues
   const announcement = useQuery(api.site.getAnnouncement, {})
   const common = resolveCommonValues(savedValues)
   const reservationHref = common["reservation.href"]

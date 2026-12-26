@@ -16,8 +16,11 @@ export const RESTAURANT_FACTS = {
     beverages: `${SITE_URL}/beverages`,
   },
   nearbyLandmarks: ["Heinz Hall", "Benedum Center", "PPG Paints Arena"],
-  award:
-    "James Beard Foundation Award nominee for Outstanding Bar Program; the first Pittsburgh bar nominated in that category",
+  // Source: the James Beard Foundation's published 2014 and 2015 semifinalist lists.
+  awards: [
+    "2014 James Beard Award semifinalist, Outstanding Bar Program",
+    "2015 James Beard Award semifinalist, Outstanding Bar Program",
+  ],
 } as const
 
 type CommonValues = Record<string, string>
@@ -63,23 +66,26 @@ export function createRestaurantJsonLd(common: CommonValues) {
       postalCode: "15222",
       addressCountry: "US",
     },
+    hasMap: common["address.href"] || undefined,
     servesCuisine: [...RESTAURANT_FACTS.cuisine],
     openingHoursSpecification,
     acceptsReservations: true,
     hasMenu: [
       {
         "@type": "Menu",
+        "@id": `${RESTAURANT_FACTS.menuUrls.food}#menu`,
         name: "Food Menu",
         url: RESTAURANT_FACTS.menuUrls.food,
       },
       {
         "@type": "Menu",
+        "@id": `${RESTAURANT_FACTS.menuUrls.beverages}#menu`,
         name: "Beverage Menu",
         url: RESTAURANT_FACTS.menuUrls.beverages,
       },
     ],
     sameAs,
-    award: RESTAURANT_FACTS.award,
+    award: [...RESTAURANT_FACTS.awards],
     parentOrganization: {
       "@type": "Organization",
       url: "https://violetdoorhospitalitygroup.com",

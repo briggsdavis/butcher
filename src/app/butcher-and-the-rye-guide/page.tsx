@@ -2,6 +2,7 @@ import { fetchQuery } from "convex/nextjs"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { JsonLd } from "~/components/json-ld"
 import { RESTAURANT_FACTS, createRestaurantJsonLd } from "~/data/restaurant"
 import {
   getCommonAddressDisplay,
@@ -39,13 +40,10 @@ export default async function ButcherAndTheRyeGuide() {
   const common = resolveCommonValues(savedCommonValues)
   const address = getCommonAddressDisplay(common)
   const jsonLd = createRestaurantJsonLd(common)
-  // JSON-LD requires the native script element's object-shaped React API.
-  // eslint-disable-next-line react-perf/jsx-no-new-object-as-prop
-  const jsonLdHtml = { __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }
 
   return (
     <main className="bg-charcoal pt-28 text-cream md:pt-36">
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml} />
+      <JsonLd data={jsonLd} />
 
       <header className="mx-auto grid max-w-7xl gap-12 px-8 py-16 md:grid-cols-[1.1fr_0.9fr] md:items-center md:px-16 md:py-24">
         <div>
@@ -129,9 +127,9 @@ export default async function ButcherAndTheRyeGuide() {
               <h3 className="font-subhead text-2xl">The food</h3>
               <p className="mt-4 leading-7 text-tan">
                 The food program is rustic American in style, with dry-aged meats and cooking from
-                the fire as defining ideas. Starters, entrées, sides, and desserts are listed on the
-                current menu. Because dishes and prices may change with season and availability, the
-                live menu is the authoritative source.
+                the fire as defining ideas. Starters, entrées, and sides are listed on the current
+                menu. Because dishes and prices may change with season and availability, the live
+                menu is the authoritative source.
               </p>
               <Link
                 href="/food"
@@ -152,9 +150,9 @@ export default async function ButcherAndTheRyeGuide() {
               <h3 className="font-subhead text-2xl">Cocktails and other beverages</h3>
               <p className="mt-4 max-w-3xl leading-7 text-tan">
                 The cocktail program includes whiskey classics, barrel-aged drinks, and rotating
-                house cocktails. The beverage menu also organizes current cocktails, red wine, white
-                and sparkling wine, and non-alcoholic options. Offerings can change, so refer to the
-                current list when planning a visit.
+                house cocktails. The beverage menu also organizes current cocktails, beer, and
+                non-alcoholic options. Offerings can change, so refer to the current list when
+                planning a visit.
               </p>
               <Link
                 href="/beverages"
@@ -172,9 +170,10 @@ export default async function ButcherAndTheRyeGuide() {
           </GuideHeading>
           <div className="mt-8 space-y-5 text-base leading-8 text-tan md:text-lg">
             <p>
-              Established in Pittsburgh in 2013, Butcher and the Rye is part of a family of Pittsburgh
-              restaurants. Its identity has been shaped by the relationship between patient
-              cooking, dry-aged meat, whiskey expertise, and hospitality in a memorable dining room.
+              Established in Pittsburgh in 2013, Butcher and the Rye is part of a family of
+              Pittsburgh restaurants. Its identity has been shaped by the relationship between
+              patient cooking, dry-aged meat, whiskey expertise, and hospitality in a memorable
+              dining room.
             </p>
             <p>
               The restaurant&rsquo;s bar program was nominated for a James Beard Foundation Award

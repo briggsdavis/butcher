@@ -1,4 +1,5 @@
 import { ConvexAuthNextjsServerProvider } from "@convex-dev/auth/nextjs/server"
+import { fetchQuery } from "convex/nextjs"
 import { Metadata } from "next"
 import { Courier_Prime, Caveat } from "next/font/google"
 import localFont from "next/font/local"
@@ -7,6 +8,7 @@ import { ConvexClientProvider } from "~/components/convex-client-provider"
 import { SiteChrome } from "~/components/site-chrome"
 // eslint-disable-next-line import/no-unassigned-import
 import "~/styles/styles.css"
+import { api } from "../../convex/_generated/api"
 
 const courierPrime = Courier_Prime({
   subsets: ["latin"],
@@ -73,7 +75,9 @@ export const metadata: Metadata = {
   },
 }
 
-export default function Layout({ children }: { children: ReactNode }) {
+export default async function Layout({ children }: { children: ReactNode }) {
+  // Fetched here so the footer hours and nav links are right in the server HTML.
+  const commonValues = await fetchQuery(api.site.getCommonValues, {})
   return (
     <ConvexAuthNextjsServerProvider>
       <html
@@ -82,7 +86,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       >
         <body className="bg-charcoal font-sans text-cream">
           <ConvexClientProvider>
-            <SiteChrome>{children}</SiteChrome>
+            <SiteChrome commonValues={commonValues}>{children}</SiteChrome>
           </ConvexClientProvider>
         </body>
       </html>

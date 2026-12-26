@@ -7,6 +7,8 @@ import { api } from "../../../convex/_generated/api"
 
 export const metadata: Metadata = {
   title: "Our Staff",
+  // Unlinked page showing placeholder staff; keep it out of search results.
+  robots: { index: false, follow: true },
   description:
     "Meet the passionate, skilled team behind Butcher and the Rye, from our Executive Chef to our Bar Director.",
 }

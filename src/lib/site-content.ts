@@ -569,7 +569,7 @@ const aboutDefinition: SitePageDefinition = {
           key: "hero.body",
           label: "Intro",
           defaultValue:
-            "A storied table in Pittsburgh's Penn Avenue corridor, built on the belief that extraordinary evenings begin with extraordinary people and uncompromising craft.",
+            "A storied table on 6th Street in Pittsburgh's Cultural District, built on the belief that extraordinary evenings begin with extraordinary people and uncompromising craft.",
         },
       ],
     },

@@ -13,14 +13,16 @@ import {
   getCommonPhoneHref,
   resolveCommonValues,
 } from "~/lib/common-values"
+import { pageMetadata } from "~/lib/seo"
 import { resolveSiteContent } from "~/lib/site-content"
 import { api } from "../../../convex/_generated/api"
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Hours, Reservations & Private Events | Butcher and the Rye",
   description:
-    "Contact Butcher and the Rye for reservations, location details, hours, and private dining inquiries.",
-}
+    "Contact Butcher and the Rye at 212 6th Street in Downtown Pittsburgh for reservations, location details, hours, and private event inquiries.",
+  path: "/contact",
+})
 
 const DETAIL_META = [
   { key: "details.call", icon: Phone },
@@ -73,8 +75,7 @@ export default async function Contact() {
         <div className="relative z-10 mx-auto w-full max-w-7xl px-8 pb-24 md:px-16">
           <p className="fade-in-up-1 mb-5 text-sm text-amber uppercase">{f["hero.eyebrow"]}</p>
           <h1 className="heading-emboss fade-in-up-2 font-display text-5xl text-cream md:text-7xl lg:text-8xl">
-            {f["hero.heading.1"]}
-            <br />
+            {f["hero.heading.1"]} <br />
             <span className="text-amber italic">{f["hero.heading.2"]}</span>
           </h1>
           <p className="fade-in-up-4 mt-6 max-w-md text-lg text-tan">{f["hero.body"]}</p>
@@ -93,8 +94,7 @@ export default async function Contact() {
               data-delay="120"
               className="heading-emboss mt-4 font-display text-5xl text-cream md:text-7xl"
             >
-              {f["details.heading.1"]}
-              <br />
+              {f["details.heading.1"]} <br />
               <span className="text-tan italic">{f["details.heading.2"]}</span>
             </h2>
             <div className="mt-12 divide-y divide-cream/10 border-t border-cream/10">
@@ -150,8 +150,7 @@ export default async function Contact() {
               <span className="block h-px w-12 shrink-0 bg-amber/30" />
             </div>
             <h2 className="heading-emboss mt-4 font-display text-5xl text-cream md:text-7xl">
-              Before
-              <br />
+              Before <br />
               <span className="text-tan italic">You Visit</span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-tan">

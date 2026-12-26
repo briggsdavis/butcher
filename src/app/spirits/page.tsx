@@ -6,6 +6,7 @@ import { api } from "../../../convex/_generated/api"
 
 export const metadata: Metadata = {
   title: "Spirits",
+  alternates: { canonical: "/spirits" },
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -25,6 +26,7 @@ export default async function Spirits() {
   if (items.length === 0 && !menuPdfUrl) redirect("/beverages")
   return (
     <MenuList
+      heading="Spirits Menu at Butcher and the Rye in Downtown Pittsburgh"
       basePath="/spirits"
       categoryLabels={CATEGORY_LABELS}
       items={items}

@@ -10,22 +10,25 @@ import { RestaurantGroupSection } from "~/components/restaurant-group-section"
 import { SectionDivider } from "~/components/section-divider"
 import { TiltCard } from "~/components/tilt-card"
 import { resolveCommonValues } from "~/lib/common-values"
+import { pageMetadata } from "~/lib/seo"
 import { requireBackendImage, resolveSiteContent } from "~/lib/site-content"
 import { api } from "../../../convex/_generated/api"
 
 const SHOW_TEAM_SECTION = false
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About Our Downtown Pittsburgh Whiskey Bar | Butcher and the Rye",
   description:
-    "The story, values, team, and ingredients behind Butcher and the Rye, Pittsburgh's destination for craft cuisine and rare spirits.",
-}
+    "The story, values, and ingredients behind Butcher and the Rye, a whiskey bar and rustic American restaurant in Pittsburgh's Cultural District.",
+  path: "/about",
+})
 
 const VALUE_META = [
   {
     numeral: "01",
     numeralClass: "right-0 bottom-0",
     key: "value.1",
+    alt: "Whiskey wall with lit shelves and a rolling ladder",
     // Excellence → meat grinder, bottom-right of the photo
     decor: {
       src: "/pipe.png",
@@ -39,6 +42,7 @@ const VALUE_META = [
     numeral: "02",
     numeralClass: "bottom-0 left-1/2 -translate-x-1/2",
     key: "value.2",
+    alt: "Vintage snowshoes and framed photos on a patterned wall",
     // Craft → cocktail glass, bottom-left of the photo
     decor: {
       src: "/glass.png",
@@ -52,6 +56,7 @@ const VALUE_META = [
     numeral: "03",
     numeralClass: "bottom-0 -left-4",
     key: "value.3",
+    alt: "Champagne bottle on a table in front of a lit RYE sign",
     // Hospitality → whiskey bottle, top-left of the photo
     decor: {
       src: "/bottle.png",
@@ -102,9 +107,12 @@ export default async function About() {
   const reservationHref = common["reservation.href"]
   const storyInsetImage = requireBackendImage(savedContent, "story.image.2")
   const heroImages = [
-    { src: img["hero.image.1"], alt: "Butcher and the Rye dining room" },
-    { src: img["hero.image.2"], alt: "Butcher and the Rye" },
-    { src: img["hero.image.3"], alt: "Butcher and the Rye" },
+    {
+      src: img["hero.image.1"],
+      alt: "Vintage ski photos and red skis on a patterned dining room wall",
+    },
+    { src: img["hero.image.2"], alt: "Candlelit dining room with lit bookshelves" },
+    { src: img["hero.image.3"], alt: "Candlelit tables along a banquette with a barn-wood wall" },
   ]
   const values = VALUE_META.map((value) => ({
     ...value,
@@ -125,8 +133,7 @@ export default async function About() {
         <div className="relative z-10 mx-auto w-full max-w-7xl px-8 pb-24 md:px-16">
           <p className="fade-in-up-1 mb-5 text-sm text-amber uppercase">{f["hero.eyebrow"]}</p>
           <h1 className="heading-emboss fade-in-up-2 font-display text-5xl text-cream md:text-7xl lg:text-8xl">
-            {f["hero.heading.1"]}
-            <br />
+            {f["hero.heading.1"]} <br />
             <span className="text-amber italic">{f["hero.heading.2"]}</span> {f["hero.heading.3"]}
           </h1>
           <p className="fade-in-up-4 mt-6 max-w-md text-lg text-tan">{f["hero.body"]}</p>
@@ -148,10 +155,8 @@ export default async function About() {
                 data-delay="130"
                 className="heading-emboss mt-4 font-display text-5xl text-cream md:text-6xl"
               >
-                {f["story.heading.1"]}
-                <br />
-                {f["story.heading.2"]}
-                <br />
+                {f["story.heading.1"]} <br />
+                {f["story.heading.2"]} <br />
                 <span className="text-tan italic">{f["story.heading.3"]}</span>
               </h2>
               <p data-animate="" data-delay="285" className="mt-10 text-lg text-tan">
@@ -180,7 +185,7 @@ export default async function About() {
               >
                 <Image
                   src={img["story.image.1"]}
-                  alt="Candlelit dining at Butcher and the Rye"
+                  alt="Beef tartare topped with fresh herbs"
                   fill
                   className="img-zoom object-cover"
                 />
@@ -194,7 +199,7 @@ export default async function About() {
               >
                 <FramedImage
                   src={storyInsetImage}
-                  alt="A plated entrée"
+                  alt="Pendant lights made from bowler and top hats"
                   variant="two"
                   sizes="(min-width: 768px) 120px, 96px"
                   frameSizes="(min-width: 768px) 180px, 152px"
@@ -252,10 +257,8 @@ export default async function About() {
                   data-delay="130"
                   className="heading-emboss mt-4 font-display text-5xl text-cream md:text-6xl"
                 >
-                  The people
-                  <br />
-                  behind
-                  <br />
+                  The people <br />
+                  behind <br />
                   <span className="text-tan italic">the craft</span>
                 </h2>
                 <p data-animate="" data-delay="285" className="mt-8 text-lg text-tan">
@@ -358,7 +361,7 @@ export default async function About() {
                       <div className="img-inset-shadow relative h-64 overflow-hidden md:h-80">
                         <Image
                           src={value.image}
-                          alt={`${value.title} at Butcher and the Rye`}
+                          alt={value.alt}
                           fill
                           className="img-zoom object-cover"
                         />
@@ -390,7 +393,7 @@ export default async function About() {
         >
           <Image
             src={img["break.image"]}
-            alt="Behind the bar at Butcher and the Rye"
+            alt="Dining room seen from above, with an antler chandelier"
             fill
             className="object-cover"
           />
@@ -459,8 +462,7 @@ export default async function About() {
             data-delay="130"
             className="heading-emboss mt-4 font-display text-5xl text-cream md:text-8xl"
           >
-            {f["cta.heading.1"]}
-            <br />
+            {f["cta.heading.1"]} <br />
             <span className="text-tan italic">{f["cta.heading.2"]}</span>
           </h2>
           <p data-animate="" data-delay="285" className="mx-auto mt-8 max-w-md text-lg text-tan">

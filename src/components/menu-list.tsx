@@ -20,6 +20,7 @@ const POLAROID_ROTATIONS = [-2.5, 1.5, -1.5, 2.5]
 type MenuItems = FunctionReturnType<typeof api.menu.list>
 
 type Config = {
+  heading: string
   basePath: string
   categoryLabels?: Record<string, string>
   inlinePdf?: boolean
@@ -49,6 +50,7 @@ function pickFeatured<T extends { _id: string }>(arr: readonly T[], n: number): 
 }
 
 export function MenuList({
+  heading,
   basePath,
   categoryLabels,
   inlinePdf,
@@ -77,6 +79,7 @@ export function MenuList({
 
   return (
     <>
+      <h1 className="sr-only">{heading}</h1>
       <div className="h-20 md:h-24" />
 
       <section className="bg-charcoal pt-16 pb-16 md:pt-24 md:pb-24">
@@ -193,12 +196,14 @@ export function MenuList({
                         >
                           {item.name}
                         </span>
+                        {/* Separates name and description in text-only readers. */}
+                        <span className="sr-only">: </span>
                         <span
                           className={`ml-4 text-xs ${dark ? "text-charcoal/45" : "text-tan/50"}`}
                         >
                           {item.description}
                         </span>
-                      </div>
+                      </div>{" "}
                       <span
                         className={`font-subhead text-sm ${dark ? "text-oxblood" : "text-amber"}`}
                       >

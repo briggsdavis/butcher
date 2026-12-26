@@ -9,6 +9,7 @@ import {
   getCommonEmailHref,
   getCommonPhoneHref,
   resolveCommonValues,
+  type StoredCommonValues,
 } from "~/lib/common-values"
 import { api } from "../../convex/_generated/api"
 
@@ -63,9 +64,10 @@ function HolidayClosures() {
   )
 }
 
-export function Footer() {
+export function Footer({ initialValues }: { initialValues: StoredCommonValues }) {
   const [year] = useState(() => new Date().getFullYear())
-  const savedValues = useQuery(api.site.getCommonValues)
+  const liveValues = useQuery(api.site.getCommonValues)
+  const savedValues = liveValues === undefined ? initialValues : liveValues
   const common = resolveCommonValues(savedValues)
   const socialLinks = [
     { name: "Instagram", href: common["instagram.href"] },
@@ -121,7 +123,7 @@ export function Footer() {
                 aria-label={address}
                 className="block transition-colors hover:text-cream"
               >
-                <span className="block">{common["address.line1"]}</span>
+                <span className="block">{common["address.line1"]}</span>{" "}
                 <span className="block">{common["address.line2"]}</span>
               </Link>
             </div>
@@ -132,8 +134,7 @@ export function Footer() {
             <h3 className="mt-4 font-display text-3xl text-cream">Hours</h3>
             <div className="mt-6 space-y-3 text-tan">
               <div className="flex justify-between">
-                <span>{common["hours.days"]}</span>
-                <span>{common["hours.time"]}</span>
+                <span>{common["hours.days"]}</span> <span>{common["hours.time"]}</span>
               </div>
               {hoursNote && <p className="text-sm text-tan/70">{hoursNote}</p>}
             </div>
